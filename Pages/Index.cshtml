@@ -1,0 +1,66 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Azure SecOps & Monitoring Lab";
+}
+
+<div style="font-family: Consolas, monospace; margin-top:40px; padding:20px;">
+
+    <h2>Azure SecOps & Monitoring Lab</h2>
+
+    <hr />
+
+    <p>
+        <strong>Environment:</strong> Production
+    </p>
+
+    <p>
+        <strong>Application:</strong> Running
+    </p>
+
+    <p>
+        <strong>Azure SQL:</strong> Connected
+    </p>
+
+    <h3>Customers Retrieved from Azure SQL</h3>
+
+    @if (Model.Customers.Any())
+    {
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model.Customers)
+                {
+                    <tr>
+                        <td>@customer.Id</td>
+                        <td>@customer.Name</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No customers found.</p>
+    }
+
+    <br />
+
+    <div style="padding:15px; border:1px solid #ccc; max-width:600px;">
+        <h3>Monitoring Status</h3>
+
+        <ul>
+            <li>Application Insights Enabled</li>
+            <li>Log Analytics Connected</li>
+            <li>Azure Monitor Alerts Configured</li>
+            <li>Azure SQL Connected</li>
+        </ul>
+    </div>
+
+</div>
